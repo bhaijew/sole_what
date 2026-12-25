@@ -32,20 +32,19 @@ import {
 import { Button } from "@/components/ui/button";
 import fs from "fs";
 import path from "path";
-import { StoreAccountCreator } from "@/components/landing/store-account-creator";
 
 export const metadata = {
   title: "SoleWhat | AI-Powered WhatsApp Business Gateway & E-Commerce Automation",
-  description: "Next-gen multi-device WhatsApp automation. Features AI Auto-Responder with 2-image visual menu sender, automated Shopify & WooCommerce order notifications, drip sequences, and multi-agent live chat CRM.",
+  description: "Next-gen multi-device WhatsApp automation. Features AI Auto-Responder with 2-image visual menu sender, automated Shopify & WooCommerce order notifications, drip sequences, and privacy-first automation.",
   openGraph: {
     title: "SoleWhat | AI-Powered WhatsApp Business Gateway",
-    description: "Multi-device WhatsApp Gateway with 2-Image Menu Sender, E-Commerce Order Alerts, and AI Auto-Responder.",
+    description: "Multi-device WhatsApp Gateway with 2-Image Menu Sender, E-Commerce Order Alerts, and Privacy-First AI Auto-Responder.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "SoleWhat | AI-Powered WhatsApp Business Gateway",
-    description: "Multi-device WhatsApp Gateway with 2-Image Menu Sender, E-Commerce Order Alerts, and AI Auto-Responder.",
+    description: "Multi-device WhatsApp Gateway with 2-Image Menu Sender, E-Commerce Order Alerts, and Privacy-First AI Auto-Responder.",
   },
 };
 
@@ -82,13 +81,6 @@ export default function Home() {
 
           {/* Center Navigation Links */}
           <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
-            <Link
-              href="/dukaan"
-              className="text-xs font-medium text-slate-200 hover:text-white flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] transition-all mr-1"
-            >
-              <Store className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Dukaan Directory</span>
-            </Link>
             <Link
               href="#features"
               className="text-xs font-medium text-slate-300 hover:text-white px-2.5 py-1 rounded-md hover:bg-white/[0.05] transition-colors"
@@ -135,19 +127,9 @@ export default function Home() {
             <Link href="/dashboard">
               <Button
                 size="sm"
-                variant="outline"
-                className="rounded-full px-3.5 h-8 text-xs font-medium text-slate-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-all shadow-sm"
-              >
-                Dashboard
-              </Button>
-            </Link>
-            <Link href="#create-store">
-              <Button
-                size="sm"
                 className="rounded-full px-3.5 sm:px-4 h-8 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-900 border border-white shadow-sm flex items-center gap-1.5 transition-all cursor-pointer"
               >
-                <Store className="h-3.5 w-3.5 text-slate-900" />
-                <span>Create Store</span>
+                <span>Open Dashboard</span>
               </Button>
             </Link>
           </div>
@@ -177,36 +159,36 @@ export default function Home() {
                 </span>
                 <span className="font-bold text-foreground">SoleWhat {version}</span>
                 <span className="text-muted-foreground">•</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">AI Online Dukaan &amp; WhatsApp Auto-Engine Live</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-medium">AI WhatsApp Automation &amp; Gateway Engine Live</span>
                 <ChevronRight className="h-3.5 w-3.5 text-emerald-500 group-hover:translate-x-0.5 transition-transform" />
               </div>
 
               {/* Hero Title */}
               <div className="space-y-4 max-w-4xl">
                 <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.05]">
-                  <span className="block text-foreground">Pakistan&apos;s All-In-One</span>
+                  <span className="block text-foreground">Pakistan&apos;s Privacy-First</span>
                   <span className="bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 bg-clip-text text-transparent block animate-gradient-x">
-                    AI WhatsApp &amp; Dukaan Engine.
+                    AI WhatsApp Automation.
                   </span>
                 </h1>
                 <p className="mx-auto max-w-2xl text-muted-foreground text-base sm:text-lg md:text-xl leading-relaxed pt-2">
-                  Apni <strong>Online Dukaan 30 seconds mein shuru karein</strong> — parchi ki photo ya voice se <strong>1-click products add karein</strong>, aur customer inquiries, visual menu auto-send aur Shopify/Woo orders <strong>WhatsApp par 24/7 AI se automate karein</strong>.
+                  Apne business ke customer inquiries, <strong>2-page visual menu auto-send</strong>, aur Shopify/Woo/POS order alerts <strong>WhatsApp par 24/7 AI se automate karein</strong> — 100% customer chat privacy ke saath.
                 </p>
               </div>
 
               {/* Quick Feature Badges */}
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shadow-2xs hover:scale-105 transition-transform">
-                  <Mic className="w-3.5 h-3.5 text-emerald-500 animate-pulse" />
-                  <span>Voice &amp; Parchi AI Scanner</span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 shadow-2xs hover:scale-105 transition-transform">
-                  <Store className="w-3.5 h-3.5 text-teal-500" />
-                  <span>Instant Online Storefront</span>
+                  <Shield className="w-3.5 h-3.5 text-emerald-500" />
+                  <span>100% Private (No Chat Viewing)</span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 shadow-2xs hover:scale-105 transition-transform">
                   <Bot className="w-3.5 h-3.5 text-blue-500" />
-                  <span>Roman Urdu 24/7 Chatbot</span>
+                  <span>Roman Urdu 24/7 AI Bot</span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 shadow-2xs hover:scale-105 transition-transform">
+                  <ShoppingBag className="w-3.5 h-3.5 text-teal-500" />
+                  <span>Instant Order Alerts &amp; Webhooks</span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 shadow-2xs hover:scale-105 transition-transform">
                   <Zap className="w-3.5 h-3.5 text-amber-500" />
@@ -216,23 +198,21 @@ export default function Home() {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-3.5 pt-2 w-full sm:w-auto px-4 items-center justify-center">
-                <Link href="#create-store" className="w-full sm:w-auto">
+                <Link href="/dashboard" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full h-13 px-8 rounded-full text-sm sm:text-base font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-600/30 group cursor-pointer hover:scale-105 transition-all">
-                    <Store className="mr-2 h-4 w-4" />
-                    Create Store Account
+                    <Bot className="mr-2 h-4 w-4" />
+                    Open Automation Dashboard
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
-                <Link href="/store-dashboard" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full h-13 px-7 rounded-full text-sm sm:text-base font-bold bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-xl shadow-violet-600/25 group cursor-pointer hover:scale-105 transition-all">
-                    <Sparkles className="mr-2 h-4 w-4 text-amber-300 animate-spin" style={{ animationDuration: "4s" }} />
-                    AI Product Studio
-                    <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-black bg-amber-400 text-black">NEW</span>
+                <Link href="/auth/login" className="w-full sm:w-auto">
+                  <Button size="lg" variant="outline" className="w-full h-13 px-7 rounded-full text-sm sm:text-base font-semibold border-border/80 hover:bg-muted/60 transition-all">
+                    Sign In
                   </Button>
                 </Link>
-                <Link href="/dashboard" className="w-full sm:w-auto">
+                <Link href="/docs" className="w-full sm:w-auto">
                   <Button size="lg" variant="outline" className="w-full h-13 px-6 rounded-full text-sm sm:text-base font-semibold border-border/80 hover:bg-muted/60 transition-all">
-                    Open Dashboard
+                    API Docs
                   </Button>
                 </Link>
               </div>
@@ -251,42 +231,31 @@ export default function Home() {
                     </div>
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Multi-Device WhatsApp &amp; AI Studio Active
+                      Multi-Device WhatsApp Automation Active
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
-                    {/* Mockup Card 1: AI Voice & Parchi Catalog Adder */}
-                    <div className="bg-background/80 rounded-2xl p-4 border border-violet-500/30 space-y-3 relative overflow-hidden group hover:border-violet-500/60 transition-all">
+                    {/* Mockup Card 1: 100% Privacy-First Architecture */}
+                    <div className="bg-background/80 rounded-2xl p-4 border border-emerald-500/30 space-y-3 relative overflow-hidden group hover:border-emerald-500/60 transition-all">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-bold text-foreground flex items-center gap-1.5">
-                          <Sparkles size={14} className="text-violet-500" />
-                          AI Parchi &amp; Voice Catalog
+                          <Shield size={14} className="text-emerald-500" />
+                          Privacy-First Gateway
                         </span>
-                        <span className="text-[10px] text-violet-500 font-bold bg-violet-500/10 px-2 py-0.5 rounded-full">1-Click</span>
+                        <span className="text-[10px] text-emerald-600 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full">Protected</span>
                       </div>
                       <div className="space-y-2 text-xs font-sans">
-                        <div className="bg-violet-500/10 border border-violet-500/20 p-2.5 rounded-xl text-foreground space-y-1.5">
-                          <div className="flex items-center justify-between text-[11px] font-bold text-violet-700 dark:text-violet-300">
-                            <span>📸 Parchi Parsed (34 Items)</span>
-                            <span className="text-[10px] text-emerald-500 font-mono">0.5s Fast</span>
+                        <div className="bg-emerald-500/10 border border-emerald-500/20 p-2.5 rounded-xl text-foreground space-y-1.5">
+                          <div className="flex items-center justify-between text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                            <span>🔒 Zero Chat Snooping</span>
+                            <span className="text-[10px] text-emerald-500 font-mono">Private</span>
                           </div>
-                          <div className="space-y-1 text-[11px] text-muted-foreground">
-                            <div className="flex justify-between items-center bg-background/60 p-1 rounded">
-                              <span>🥛 Olper&apos;s Full Cream Milk 1L</span>
-                              <strong className="text-foreground">Rs. 350</strong>
-                            </div>
-                            <div className="flex justify-between items-center bg-background/60 p-1 rounded">
-                              <span>🍞 Dawn Plain Bread Large</span>
-                              <strong className="text-foreground">Rs. 212</strong>
-                            </div>
-                            <div className="flex justify-between items-center bg-background/60 p-1 rounded">
-                              <span>🥚 Fresh Eggs (12 pcs)</span>
-                              <strong className="text-foreground">Rs. 314</strong>
-                            </div>
-                          </div>
+                          <p className="text-[11px] text-muted-foreground leading-relaxed">
+                            Dashboard par personal customer chats read nahi hoti — sirf automated AI replies, menus aur order alerts safely deliver hotay hain.
+                          </p>
                           <span className="text-[9px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold px-2 py-0.5 rounded-full block text-center">
-                            ✓ Pakistani Brands &amp; Photos Matched
+                            ✓ Direct Business-Only WhatsApp Relay
                           </span>
                         </div>
                       </div>
@@ -361,9 +330,9 @@ export default function Home() {
                   <div className="text-2xl sm:text-3xl font-black text-primary">&lt; 0.8s</div>
                   <div className="text-xs text-muted-foreground font-medium mt-0.5">AI Reply Latency</div>
                 </div>
-                <div className="p-4 rounded-2xl glass-panel border border-border/60 text-center hover:border-violet-500/40 hover:-translate-y-1 transition-all">
-                  <div className="text-2xl sm:text-3xl font-black text-violet-600 dark:text-violet-400">1-Click</div>
-                  <div className="text-xs text-muted-foreground font-medium mt-0.5">Parchi &amp; Voice Catalog</div>
+                <div className="p-4 rounded-2xl glass-panel border border-border/60 text-center hover:border-emerald-500/40 hover:-translate-y-1 transition-all">
+                  <div className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">Private</div>
+                  <div className="text-xs text-muted-foreground font-medium mt-0.5">No Chat Viewing Mode</div>
                 </div>
                 <div className="p-4 rounded-2xl glass-panel border border-border/60 text-center hover:border-emerald-500/40 hover:-translate-y-1 transition-all">
                   <div className="text-2xl sm:text-3xl font-black text-emerald-500">100%</div>
@@ -374,9 +343,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* Dedicated Store Creation Account Creation Section */}
-        <StoreAccountCreator />
 
         {/* Feature Grid Section */}
         <section id="features" className="py-28 relative">
@@ -424,9 +390,9 @@ export default function Home() {
                 description="Automate multi-step follow-up sequences across days or hours to convert abandoned carts and warm up leads."
               />
               <FeatureCard
-                icon={<Users className="h-6 w-6 text-indigo-500" />}
-                title="Multi-Agent Live Chat CRM Inbox"
-                description="Collaborative live chat dashboard with session filtering, conversation history, and isolated team role access (Superadmin, Owner, Staff)."
+                icon={<Shield className="h-6 w-6 text-emerald-500" />}
+                title="Privacy-First Architecture (No Chat Snooping)"
+                description="Live chat inbox is disabled so customer conversations stay 100% private on your phone — only automated replies, menus & alerts run cleanly."
               />
               <FeatureCard
                 icon={<Zap className="h-6 w-6 text-amber-400" />}

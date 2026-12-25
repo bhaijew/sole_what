@@ -59,13 +59,11 @@ const navGroups: NavGroup[] = [
         items: [
             { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
             { href: "/dashboard/sessions", label: "Sessions / QR", icon: QrCode },
-            { href: "/store-dashboard", label: "Store (Digital Dukaan)", icon: Store },
         ],
     },
     {
         label: "Messaging",
         items: [
-            { href: "/dashboard/chat", label: "Chat", icon: MessageSquare },
             { href: "/dashboard/broadcast", label: "Broadcast", icon: Megaphone },
             { href: "/dashboard/interactive", label: "Interactive Msgs", icon: BarChart2 },
             { href: "/dashboard/sticker", label: "Sticker Maker", icon: ImageIcon },
@@ -163,22 +161,6 @@ export function MobileNav({ appName = "sole-what" }: { appName?: string }) {
                             >
                                 <QrCode size={18} className="text-primary" />
                                 <span>WhatsApp Connect</span>
-                            </Link>
-                            <Link
-                                href="/store-dashboard"
-                                onClick={() => setOpen(false)}
-                                className={`
-                                    flex items-center rounded-lg text-sm font-medium
-                                    transition-all duration-200 group relative
-                                    gap-3 px-3 py-2.5
-                                    ${isActive("/store-dashboard")
-                                        ? "text-primary bg-primary/10 shadow-sm font-bold"
-                                        : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-                                    }
-                                `}
-                            >
-                                <Store size={18} className="text-emerald-500" />
-                                <span>My Store (Dukaan)</span>
                             </Link>
                         </div>
                     ) : (

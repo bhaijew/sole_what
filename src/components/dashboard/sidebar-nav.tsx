@@ -64,13 +64,11 @@ const navGroups: NavGroup[] = [
         items: [
             { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
             { href: "/dashboard/sessions", label: "Sessions / QR", icon: QrCode },
-            { href: "/store-dashboard", label: "Store (Digital Dukaan)", icon: Store },
         ],
     },
     {
         label: "Messaging",
         items: [
-            { href: "/dashboard/chat", label: "Chat", icon: MessageSquare },
             { href: "/dashboard/broadcast", label: "Broadcast", icon: Megaphone },
             { href: "/dashboard/interactive", label: "Interactive Msgs", icon: BarChart2 },
             { href: "/dashboard/sticker", label: "Sticker Maker", icon: ImageIcon },
@@ -112,7 +110,6 @@ const navGroups: NavGroup[] = [
             { href: "/dashboard/media", label: "Media Manager", icon: HardDrive },
             { href: "/dashboard/sessions/access", label: "Session Access", icon: UserPlus },
             { href: "/dashboard/users", label: "Users", icon: Users, superadminOnly: true },
-            { href: "/dashboard/store-users", label: "Store Users", icon: Store, superadminOnly: true },
             { href: "/dashboard/settings", label: "Settings", icon: Settings },
             { href: "/dashboard/system-monitor", label: "System Monitor", icon: Activity, superadminOnly: true },
             { href: "/dashboard/notifications", label: "Notifications", icon: Bell, superadminOnly: true },
@@ -141,11 +138,10 @@ export function SidebarNav() {
         return pathname.startsWith(href);
     };
 
-    // Store Creation Accounts ONLY see WhatsApp Connect Session & Store
+    // Store Maker disabled — store-only accounts only see WhatsApp Connect Session
     if (isStoreOnly) {
         const storeNavItems: NavItem[] = [
             { href: "/dashboard/sessions", label: "WhatsApp Connect", icon: QrCode },
-            { href: "/store-dashboard", label: "My Store (Dukaan)", icon: Store },
         ];
 
         return (

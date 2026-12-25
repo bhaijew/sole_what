@@ -1,41 +1,30 @@
-import { auth } from "@/lib/auth";
-import { ChatInterface } from "@/components/chat/chat-interface";
-import { ChatLayoutClient } from "@/components/chat/chat-layout-client";
-import { cookies } from "next/headers";
-import { canAccessSession } from "@/lib/api-auth";
-import { SessionGuard } from "@/components/dashboard/session-guard";
+import Link from "next/link";
+import { ShieldCheck, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-export default async function ChatPage() {
-    const session = await auth();
-    console.log("ChatPage Session (Role debug):", session?.user?.role);
-
-    if (!session?.user?.id) return <div>Unauthorized</div>;
-
-    const cookieStore = await cookies();
-    const sessionId = cookieStore.get("sessionId")?.value;
-    let validSessionId: string | null = null;
-
-    if (sessionId) {
-        // Validate access
-        const hasAccess = await canAccessSession(session.user.id, session.user.role, sessionId);
-        if (hasAccess) {
-            // Ideally also check if CONNECTED but canAccessSession checks ownership.
-            // We can do an extra check if needed.
-            validSessionId = sessionId;
-        }
-    }
-
-    if (!validSessionId) {
-        return (
-            <SessionGuard>
-                <ChatInterface sessionId={null} />
-            </SessionGuard>
-        );
-    }
-
-    return (
-        <div className="h-[calc(100vh-6.5rem)] sm:h-[calc(100vh-6rem)]">
-            <ChatLayoutClient key={validSessionId} sessionId={validSessionId} />
+export default function ChatDisabledPage() {
+  return (
+    <div className="flex min-h-[70vh] items-center justify-center p-4">
+      <div className="max-w-md w-full rounded-2xl border border-border/70 bg-card p-8 text-center shadow-sm space-y-4">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600">
+          <ShieldCheck className="h-7 w-7" />
         </div>
-    );
+        <h1 className="text-xl font-bold text-foreground">
+          Chat Inbox Disabled (Privacy Mode)
+        </h1>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          Customer privacy ki wajah se dashboard par live WhatsApp chat viewing band kar di gayi hai.
+          Aap ki automated WhatsApp alerts, AI Auto-Responder aur Broadcast services 100% normal kaam kar rahi hain.
+        </p>
+        <div className="pt-2">
+          <Link href="/dashboard">
+            <Button className="gap-2 rounded-lg">
+              <ArrowLeft className="h-4 w-4" />
+              Back to Dashboard
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function StoresRedirectPage() {
-    redirect("/dukaan");
+export default function StoresDisabledPage() {
+  redirect("/");
 }
